@@ -21,7 +21,7 @@ const SetPassword = () => {
     const { error } = await supabase.auth.updateUser({ password: a, data: { temp_password: false } });
     setBusy(false);
     if (error) { toast.error(error.message); return; }
-    toast.success(t('password_saved')); navigate('/dashboard', { replace: true });
+    toast.success(t('password_saved')); navigate('/', { replace: true });
   };
   return (
     <main className="flex min-h-screen items-center justify-center bg-background p-4">

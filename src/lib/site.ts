@@ -10,11 +10,10 @@ export interface Site {
 }
 export const sitePhoto = (path: string) => supabase.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
 
-// Links of one institute. Until a domain is bought they open on the address in use now.
-export function siteLinks(slug: string, hosts: { website_host?: string | null; app_host?: string | null } = {}) {
+// The three addresses of one institute. Until a domain is bought they open on the address in use now.
+export function siteLinks(slug: string | null | undefined, hosts: { website_host?: string | null; app_host?: string | null } = {}) {
   const here = window.location.origin;
-  return {
-    website: hosts.website_host ? `https://${hosts.website_host}` : PLATFORM_DOMAIN ? `https://${slug}.${PLATFORM_DOMAIN}` : `${here}/site/${slug}`,
-    app: hosts.app_host ? `https://${hosts.app_host}` : PLATFORM_DOMAIN ? `https://${slug}-app.${PLATFORM_DOMAIN}` : `${here}/auth`,
-  };
+  const website = hosts.website_host ? `https://${hosts.website_host}` : PLATFORM_DOMAIN && slug ? `https://${slug}.${PLATFORM_DOMAIN}` : `${here}${slug ? `/site/${slug}` : ''}`;
+  return { website, portal: `${website}/portal`, app: hosts.app_host ? `https://${hosts.app_host}` : PLATFORM_DOMAIN && slug ? `https://${slug}-app.${PLATFORM_DOMAIN}` : `${here}${slug ? `/site/${slug}` : ''}/app` };
 }
+export const adminLink = () => (PLATFORM_DOMAIN ? `https://admin.${PLATFORM_DOMAIN}` : `${window.location.origin}/admin`);

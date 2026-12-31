@@ -248,6 +248,25 @@ SELECT t('B list has only B', u(23), 'SELECT exam_list()->>''total''', '1');
 SELECT t('A opens B batch for exam', u(13), format('SELECT exam_students(%L)::text', u(230)), '[]');
 SELECT t('Changes are in the activity log', u(11), 'SELECT count(*) > 5 FROM audit_logs WHERE table_name=''exams''', 'true');
 
+-- 10. Admin portal, and pausing an institute
+SELECT t('Owner opens admin overview', u(11), 'SELECT admin_overview()::text', 'REFUSED');
+SELECT t('Owner opens list of institutes', u(11), 'SELECT admin_institutes()::text', 'REFUSED');
+SELECT t('Owner opens numbers of B', u(11), format('SELECT admin_institute_numbers(%L)::text', u(200)), 'REFUSED');
+SELECT t('Visitor opens admin overview', NULL, 'SELECT admin_overview()::text', 'REFUSED');
+SELECT t('Platform owner finds B', u(1), 'SELECT admin_institutes(''Institute B'')->>''total''', '1');
+SELECT t('Platform owner sees numbers', u(1), format('SELECT admin_institute_numbers(%L)->>''students''', u(200)), '1');
+SELECT t('Owner starts or pauses himself', u(21), format('UPDATE organizations SET subscription_status=''suspended'' WHERE id=%L', u(200)), 'REFUSED');
+SELECT t('Platform owner pauses B', u(1), format('UPDATE organizations SET subscription_status=''suspended'' WHERE id=%L', u(200)), '1');
+SELECT t('  B owner sees no students', u(21), 'SELECT count(*) FROM students', '0');
+SELECT t('  B staff sees no fees', u(23), 'SELECT count(*) FROM fees', '0');
+SELECT t('  B staff cannot add', u(23), format('INSERT INTO students (organization_id) VALUES (%L)', u(200)), 'REFUSED');
+SELECT t('  B teacher sees no students', u(24), 'SELECT count(*) FROM students', '0');
+SELECT t('  B parent sees no child', u(26), 'SELECT count(*) FROM students', '0');
+SELECT t('  B owner is told it is paused', u(21), 'SELECT my_context()->>''status''', 'suspended');
+SELECT t('  A works as before', u(13), 'SELECT count(*) > 0 FROM students', 'true');
+SELECT t('Platform owner starts B again', u(1), format('UPDATE organizations SET subscription_status=''approved'' WHERE id=%L', u(200)), '1');
+SELECT t('  B data is all there', u(21), 'SELECT count(*) > 0 FROM students', 'true');
+
 -- 1. SEPARATION is checked last, when every table holds real rows of B. A table without B rows would prove nothing, so that is a failure too.
 INSERT INTO groups (organization_id, name) VALUES (u(200),'g');
 INSERT INTO schedules (organization_id, title, day_of_week, start_time, end_time) VALUES (u(200),'s',1,'10:00','11:00');

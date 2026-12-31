@@ -50,7 +50,7 @@ const SiteApp = ({ siteKey }: { siteKey: string }) => {
         </Link>
         <div className="flex items-center gap-2 md:order-last">
           <button type="button" lang={lang === 'en' ? 'mr' : 'en'} className="min-h-[44px] px-2 text-lg font-semibold" onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}>{lang === 'en' ? 'मराठी' : 'English'}</button>
-          <a href={siteLinks(site.slug, site).app} className={cn('flex min-h-[44px] items-center px-4 text-lg', keys ? raised : 'font-semibold text-primary underline underline-offset-4')}>{t('login')}</a>
+          <a href={siteLinks(site.slug, site).portal} className={cn('flex min-h-[44px] items-center px-4 text-lg', keys ? raised : 'font-semibold text-primary underline underline-offset-4')}>{t('login')}</a>
         </div>
         <nav aria-label={t('main_menu')} className="-mx-1 flex w-full flex-wrap gap-x-1 md:w-auto">
           {shown.map(([p, label]) => <NavLink key={p} to={p} end className={({ isActive }) => cn('flex min-h-[44px] shrink-0 items-center px-1.5 text-base font-semibold sm:px-2 sm:text-[17px]', isActive ? 'text-primary underline decoration-[3px] underline-offset-8' : '')}>{label}</NavLink>)}

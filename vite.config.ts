@@ -70,10 +70,10 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg}", "**/poppins-{latin,devanagari}-[4-7]*.woff2"],
-        // The public website is not part of the installed app.
-        globIgnores: ["**/SiteApp-*"],
+        // The public website and the admin portal are not part of the installed app.
+        globIgnores: ["**/SiteApp-*", "**/AdminApp-*"],
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api/, /^\/site\//, /\.(?:xml|txt|webmanifest)$/],
+        navigateFallbackDenylist: [/^\/api/, /^\/admin(\/|$)/, /^\/site\/[^/]+(\/(?!(app|portal)(\/|$)).*)?$/, /\.(?:xml|txt|webmanifest)$/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/[^/]*supabase\.co\/rest\/.*/i,

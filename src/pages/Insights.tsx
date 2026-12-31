@@ -1,3 +1,4 @@
+import { adminLink } from '@/lib/site';
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -296,7 +297,7 @@ const Insights = () => {
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
               You are signed in as a super admin. Manage tenants and approvals from the admin panel.
             </p>
-            <Button className="gradient-bg" onClick={() => navigate('/admin')}>
+            <Button className="gradient-bg" onClick={() => window.location.assign(adminLink())}>
               Go to Admin Panel
             </Button>
           </motion.div>

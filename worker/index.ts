@@ -36,11 +36,12 @@ function iconSvg(site: Site, square: boolean) {
 
 function manifest(site: Site | null, place: Place) {
   const app = place.kind === 'app';
+  const base = place.base;
   const icon = (src: string, type: string, sizes: string, purpose = 'any') => ({ src, type, sizes, purpose });
   return {
-    id: '/', name: site?.name ?? APP_NAME, short_name: (site?.short_name ?? APP_NAME).slice(0, 12), start_url: app ? '/dashboard' : '/', scope: '/',
+    id: `${base}/`, name: site?.name ?? APP_NAME, short_name: (site?.short_name ?? APP_NAME).slice(0, 12), start_url: app ? `${base}/dashboard` : `${base}/`, scope: `${base}/`,
     display: app ? 'standalone' : 'browser', background_color: '#EEF0F6', theme_color: site ? hex(site.accent) : '#EEF0F6',
-    icons: site ? [icon('/brand-icon.svg', 'image/svg+xml', 'any'), icon('/brand-icon-square.svg', 'image/svg+xml', 'any', 'maskable')]
+    icons: site ? [icon(`${base}/brand-icon.svg`, 'image/svg+xml', 'any'), icon(`${base}/brand-icon-square.svg`, 'image/svg+xml', 'any', 'maskable')]
       : [icon('/pwa-192x192.png', 'image/png', '192x192'), icon('/pwa-512x512.png', 'image/png', '512x512'), icon('/pwa-maskable-512x512.png', 'image/png', '512x512', 'maskable')],
   };
 }
@@ -67,7 +68,7 @@ export default {
   async fetch(req: Request, env: Env, ctx: { waitUntil: (p: Promise<unknown>) => void }): Promise<Response> {
     const url = new URL(req.url);
     const place = getPlace(url.hostname, url.pathname, env.PLATFORM_DOMAIN || PLATFORM_DOMAIN);
-    const path = place.kind === 'website' && place.base ? url.pathname.slice(place.base.length) || '/' : url.pathname.replace(/(.)\/$/, '$1');
+    const path = (url.pathname.slice(place.base.length) || '/').replace(/(.)\/$/, '$1');
     const key = place.key;
 
     let site: Site | null = null;
@@ -80,14 +81,14 @@ export default {
     const open = place.kind === 'website' && !place.base && !!site?.published;   // only a live website on its own address goes to Google
     if (path === '/robots.txt') return text(open ? `User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n', 'text/plain');
     if (path === '/sitemap.xml' && open) return text(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(PAGES).filter((p) => p !== '/gallery' || site!.photos?.length).map((p) => `<url><loc>${esc(url.origin + p)}</loc></url>`).join('')}</urlset>`, 'application/xml');
-    // A public website must not keep an old copy on the visitor's phone.
-    if (place.kind === 'website' && !place.base && (path === '/sw.js' || path === '/registerSW.js')) return new Response('Not found', { status: 404 });
+    // A public website and the admin portal must not keep an old copy on the phone.
+    if ((place.kind === 'website' || place.kind === 'admin') && !place.base && (path === '/sw.js' || path === '/registerSW.js')) return new Response('Not found', { status: 404 });
 
     const page = await env.ASSETS.fetch(req);
     if (!(page.headers.get('Content-Type') ?? '').includes('text/html')) return page;
 
     const h = site && place.kind === 'website' && site.courses ? head(site, path, place.base ? url.origin + place.base : url.origin, env) : null;
-    const name = h?.title ?? site?.name ?? APP_NAME;
+    const name = h?.title ?? (place.kind === 'admin' ? `Admin portal | ${APP_NAME}` : site?.name ?? APP_NAME);
     const words: Record<string, string> = { 'og:title': name, 'twitter:title': name, title: name, 'apple-mobile-web-app-title': site?.short_name ?? APP_NAME };
     if (h) Object.assign(words, { description: h.text, 'og:description': h.text, 'twitter:description': h.text });
     if (site) words['theme-color'] = place.kind === 'app' ? hex(site.accent) : '#ffffff';
@@ -95,7 +96,8 @@ export default {
     let out = new HTMLRewriter()
       .on('title', { element: (e: any) => e.setInnerContent(name) })
       .on('meta', { element: (e: any) => { const k = e.getAttribute('property') ?? e.getAttribute('name'); if (k && words[k] !== undefined) e.setAttribute('content', words[k]); } })
-      .on('link[rel="icon"]', { element: (e: any) => { if (site) e.setAttribute('href', '/brand-icon.svg'); } })
+      .on('link[rel="icon"]', { element: (e: any) => { if (site) e.setAttribute('href', `${place.base}/brand-icon.svg`); } })
+      .on('link[rel="manifest"]', { element: (e: any) => { if (place.kind === 'app') e.setAttribute('href', `${place.base}/manifest.webmanifest`); } })
       .on('link[rel="apple-touch-icon"]', { element: (e: any) => { if (site?.logo_url) e.setAttribute('href', site.logo_url); } })
       .on('head', { element: (e: any) => { if (h) e.append(h.tags, { html: true }); if (!open) e.append('<meta name="robots" content="noindex">', { html: true }); } })
       .transform(page);

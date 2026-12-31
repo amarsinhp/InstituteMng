@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, X, Smartphone, Share } from 'lucide-react';
 import { APP_NAME } from '@/config/app';
+import { useInstitute } from '@/hooks/useInstitute';
 import { Button } from '@/components/ui/button';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -10,6 +11,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export const InstallPrompt = () => {
+  const name = useInstitute().brand?.short_name || APP_NAME;
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
@@ -100,7 +102,7 @@ export const InstallPrompt = () => {
                   <Smartphone className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-semibold text-sm">Install {APP_NAME}</h4>
+                  <h4 className="font-semibold text-sm">Install {name}</h4>
                   <p className="text-xs text-muted-foreground mt-1">
                     Add to home screen for quick access and offline support
                   </p>
@@ -147,7 +149,7 @@ export const InstallPrompt = () => {
                 <div className="w-16 h-16 rounded-2xl gradient-bg flex items-center justify-center mx-auto mb-4">
                   <Smartphone className="w-8 h-8 text-primary-foreground" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">Install {APP_NAME}</h3>
+                <h3 className="text-xl font-bold mb-2">Install {name}</h3>
                 <p className="text-sm text-muted-foreground mb-6">
                   To install this app on your iPhone:
                 </p>

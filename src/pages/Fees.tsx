@@ -14,6 +14,7 @@ import { Receipt, ReceiptRow } from '@/components/fees/Receipt';
 import { useInstitute } from '@/hooks/useInstitute';
 import { useLang } from '@/hooks/useLang';
 import { rpc } from '@/lib/rpc';
+import { place } from '@/lib/place';
 import { dateText, isMobile, rupees, telLink, todayIn } from '@/lib/format';
 
 const PAGE = 30;
@@ -50,7 +51,7 @@ const Fees = () => {
   };
 
   return (
-    <Screen title={t('nav_fees')} sub={t('fees_sub')} action={<Button asChild variant="outline" size="icon" className="border-0 bg-card"><Link to="/fees/setup" aria-label={t('fee_setup')}><Settings2 aria-hidden /></Link></Button>}>
+    <Screen title={t('nav_fees')} sub={t('fees_sub')} action={place.kind === 'portal' && <Button asChild variant="outline" size="icon" className="border-0 bg-card"><Link to="/fees/setup" aria-label={t('fee_setup')}><Settings2 aria-hidden /></Link></Button>}>
       <Choice label={t('nav_fees')} value={tab} onChange={(v) => { setTab(v); setLimit(PAGE); }} options={[{ value: 'due', label: t('tab_due') }, { value: 'overdue', label: t('tab_overdue') }, { value: 'paid', label: t('tab_paid') }, { value: 'today', label: t('tab_receipts') }]} />
       {tab !== 'today' ? <>
         <Input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('search_name_mobile')} aria-label={t('search_name_mobile')} />

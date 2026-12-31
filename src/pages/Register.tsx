@@ -25,7 +25,7 @@ const Register = () => {
   };
   return (
     <main className="mx-auto min-h-screen max-w-lg bg-background p-4 pt-8">
-      {state === 'done' ? <Empty title={t('request_done')} text={t('request_done_text')}><Button asChild><Link to="/auth">{t('login')}</Link></Button></Empty> : (
+      {state === 'done' ? <Empty title={t('request_done')} text={t('request_done_text')}><Button asChild><Link to="/">{t('back')}</Link></Button></Empty> : (
         <form className="space-y-4 rounded-tile bg-card p-5" onSubmit={(e) => { e.preventDefault(); if (state === 'open') send(); }}>
           <div><h1 className="text-2xl font-bold">{t('new_institute')}</h1><p className="text-[15px] text-muted-foreground">{t('request_text', { app: APP_NAME })}</p></div>
           <TextField label={t('institute_name')} required {...x('_name')} /><TextField label={t('owner_name')} required {...x('_owner')} />
@@ -33,7 +33,7 @@ const Register = () => {
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px]" {...x('_trap')} />
           {error && <p role="alert" className="rounded-2xl bg-tile-rose p-3.5 text-[15px] font-medium">{t(error)}</p>}
           <Button type="submit" size="lg" className="w-full" disabled={state === 'busy'}>{state === 'busy' && <Spin />}{t('send')}</Button>
-          <Button asChild variant="ghost" className="w-full"><Link to="/auth">{t('login')}</Link></Button>
+          <Button asChild variant="ghost" className="w-full"><Link to="/">{t('back')}</Link></Button>
         </form>
       )}
     </main>

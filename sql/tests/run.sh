@@ -26,6 +26,9 @@ $Q -d $DB -f sql/07_check_after_platform.sql
 $Q -d $DB -f sql/09_exams.sql
 $Q -d $DB -f sql/09_exams.sql
 $Q -d $DB -f sql/10_check_after_exams.sql
+$Q -d $DB -f sql/11_admin_portal.sql
+$Q -d $DB -f sql/11_admin_portal.sql
+$Q -d $DB -f sql/12_check_after_admin.sql
 $Q -d $DB -f sql/08_private_photos.sql
 $Q -d $DB -f sql/08_private_photos.sql
 # To prove the test can fail:  BREAK="DROP POLICY ..." sh sql/tests/run.sh

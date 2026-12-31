@@ -66,7 +66,7 @@ const WebsiteSettings = () => {
     <Screen title={t('nav_website')} sub={site.data.is_published ? t('website_live') : t('website_not_live')} wide
       footer={dirty ? <><p className="flex-1 text-[15px] font-semibold">{t('not_saved_yet')}</p><Button onClick={save} disabled={!!busy || f.short_name.trim().length < 2}>{busy === 'save' && <Spin />}{t('save')}</Button></> : undefined}>
       <section className="grid gap-4 rounded-tile bg-tile-lilac p-4 sm:grid-cols-[1fr_auto]">
-        <div className="space-y-3"><div><h2 className="text-lg font-bold">{t('your_links')}</h2><p className="break-all text-[15px]">{links.website}</p></div>
+        <div className="space-y-3"><div><h2 className="text-lg font-bold">{t('your_links')}</h2><dl className="mt-1 text-[15px]">{([['website', links.website], ['partner_portal', links.portal], ['mobile_app', links.app]] as const).map(([k, u]) => <div key={k}><dt className="inline font-semibold">{t(k)}: </dt><dd className="inline break-all">{u}</dd></div>)}</dl></div>
           <div className="flex flex-wrap gap-2"><Button asChild variant="ink"><a href={links.website} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />{t('open_website')}</a></Button>
             <Button variant="secondary" onClick={() => { const a = document.createElement('a'); a.href = (document.getElementById('app-qr') as HTMLCanvasElement).toDataURL(); a.download = 'app-qr.png'; a.click(); }}><Download aria-hidden />{t('save_qr')}</Button></div>
           <p className="text-sm">{t('qr_text')}</p></div>

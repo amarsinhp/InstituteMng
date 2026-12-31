@@ -60,7 +60,7 @@ const AdminSetup = () => {
         description: 'Please log in first to become a super admin.',
         variant: 'destructive',
       });
-      navigate('/auth');
+      navigate('/auth?next=/setup');
       return;
     }
 
@@ -99,7 +99,7 @@ const AdminSetup = () => {
 
       // Wait a moment then redirect
       setTimeout(() => {
-        navigate('/admin');
+        navigate('/');
       }, 2000);
 
     } catch (err: any) {
@@ -136,8 +136,7 @@ const AdminSetup = () => {
             <Button 
               className="w-full gradient-bg" 
               onClick={() => {
-                sessionStorage.setItem('adminSetupIntent', 'true');
-                navigate('/auth');
+                navigate('/auth?next=/setup');
               }}
             >
               Go to Login

@@ -71,7 +71,7 @@ const NewInstitute = () => {
       const id = await rpc<string>('create_institute', { _d: { ...rest, ...siteRow(site), organization_id: org, slug, logo_url, address: { street, city, taluka, district, state: 'Maharashtra', pincode }, courses: Object.entries(courses).map(([catalog_id, c]) => ({ catalog_id, fee: Number(c.fee) || 0, center_code: c.center_code, center_code_ok: c.ok })) } });
       if (request) await db.from('institute_requests').update({ status: 'added' }).eq('id', request);
       toast.success(t('institute_added'));
-      navigate(`/admin/institutes/${id}`, { replace: true });
+      navigate(`/institutes/${id}`, { replace: true });
     } catch (e) { toast.error((e as Error).message); setBusy(false); }
   };
 
@@ -82,7 +82,7 @@ const NewInstitute = () => {
   return (
     <div className="min-h-screen bg-background pb-10">
       <header className="mx-auto max-w-2xl px-3.5 pb-3 pt-4">
-        <div className="flex items-center gap-3"><button type="button" aria-label={t('back')} onClick={() => (step ? setStep(step - 1) : navigate('/admin'))} className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card"><ChevronLeft aria-hidden /></button><div><h1 className="text-[21px] font-bold leading-tight">{t(STEPS[step])}</h1><p className="text-sm text-muted-foreground">{t('step_of', { n: step + 1, m: STEPS.length })}</p></div></div>
+        <div className="flex items-center gap-3"><button type="button" aria-label={t('back')} onClick={() => (step ? setStep(step - 1) : navigate('/institutes'))} className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card"><ChevronLeft aria-hidden /></button><div><h1 className="text-[21px] font-bold leading-tight">{t(STEPS[step])}</h1><p className="text-sm text-muted-foreground">{t('step_of', { n: step + 1, m: STEPS.length })}</p></div></div>
         <div aria-hidden className="mt-3 grid grid-cols-5 gap-1.5">{STEPS.map((s, i) => <span key={s} className={cn('h-2 rounded-full', i <= step ? 'bg-primary' : 'bg-card')} />)}</div>
       </header>
       <main className="mx-auto max-w-2xl space-y-3 px-3.5">
@@ -97,7 +97,7 @@ const NewInstitute = () => {
           {step === 1 && <div className="space-y-4">
             <TextField label={t('web_name')} value={slug} maxLength={15} onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} hint={check.data === 'ok' ? t('slug_ok') : t('web_name_hint')} error={check.data && check.data !== 'ok' ? t(slugText[check.data]) : undefined} />
             {!!taken.data?.length && <div className="flex flex-wrap gap-2">{taken.data.map((s) => <button key={s} type="button" onClick={() => setSlug(s)} className={cn('min-h-[44px] rounded-2xl px-4 text-[15px] font-semibold', s === slug ? 'bg-foreground text-background' : 'bg-background')}>{s}</button>)}</div>}
-            <p className="rounded-2xl bg-tile-sky p-3.5 text-[15px]"><b>{t('website')}:</b> {slug || '...'}.{PLATFORM_DOMAIN || t('your_domain')}<br /><b>{t('app')}:</b> {slug || '...'}-app.{PLATFORM_DOMAIN || t('your_domain')}</p>
+            <p className="rounded-2xl bg-tile-sky p-3.5 text-[15px]"><b>{t('website')}:</b> {slug || '...'}.{PLATFORM_DOMAIN || t('your_domain')}<br /><b>{t('partner_portal')}:</b> {slug || '...'}.{PLATFORM_DOMAIN || t('your_domain')}/portal<br /><b>{t('mobile_app')}:</b> {slug || '...'}-app.{PLATFORM_DOMAIN || t('your_domain')}</p>
             <SiteLook f={site} set={(k, v) => setSite((s) => ({ ...s, [k]: v }))} />
           </div>}
           {step === 2 && <div className="space-y-2"><p className="text-[15px] text-muted-foreground">{t('step_courses_text')}</p>{ready.data?.map((r) => { const c = courses[r.id]; return (

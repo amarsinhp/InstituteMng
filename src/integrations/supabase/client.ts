@@ -2,6 +2,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
+import { place } from '@/lib/place';
 
 const SUPABASE_URL = 'https://kskotvdsmzcylqrvafvx.supabase.co';
 // Public (anon) key is safe to ship in the frontend.
@@ -15,6 +16,8 @@ const SUPABASE_PUBLISHABLE_KEY =
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     storage: brokeredPreviewStorage(),
+    // The admin portal keeps its own login, so it can be open beside a partner portal in the same browser.
+    ...(place.kind === 'admin' ? { storageKey: 'admin-portal-login' } : {}),
     persistSession: true,
     autoRefreshToken: true,
   },

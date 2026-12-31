@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-// Makes a login for one person of an institute.
+// Makes a login for one person of an institute, or a new first password for one who forgot it.
 // Institute owner: can add manager, office staff or teacher, only in his own institute.
 // Platform owner: can also add the institute owner.
 const corsHeaders = {
@@ -29,11 +29,13 @@ Deno.serve(async (req) => {
     if (!user) return reply({ error: 'Please log in.' }, 401);
 
     const body = await req.json();
+    const reset = body.action === 'reset';
+    const target = String(body.user_id ?? '');
     const name = String(body.name ?? '').trim().slice(0, 100);
     const email = String(body.email ?? '').trim().toLowerCase();
     const role = String(body.role ?? '');
     const org = String(body.organization_id ?? '');
-    if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || !/^[0-9a-f-]{36}$/.test(org)) return reply({ ok: false, error: 'Check the name and email.' });
+    if (reset ? !/^[0-9a-f-]{36}$/.test(target) || !/^[0-9a-f-]{36}$/.test(org) : name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || !/^[0-9a-f-]{36}$/.test(org)) return reply({ ok: false, error: 'Check the name and email.' });
 
     const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const { data: mine, error: roleError } = await admin.from('user_roles').select('role, organization_id').eq('user_id', user.id);
@@ -41,6 +43,19 @@ Deno.serve(async (req) => {
     const isPlatform = mine.some((r) => r.role === 'super_admin');
     const isOwner = mine.some((r) => r.role === 'org_admin' && r.organization_id === org);
     const allowed = isPlatform ? ['org_admin', 'manager', 'staff', 'teacher'] : isOwner ? ['manager', 'staff', 'teacher'] : [];
+    if (reset) {
+      // Every role of that person must be in this institute and lower than the asker's. So nobody can take over
+      // the platform owner, another owner, or a person who also works in another institute.
+      const { data: his, error } = await admin.from('user_roles').select('role, organization_id').eq('user_id', target);
+      if (error) throw error;
+      if (target === user.id || !his.length || !his.every((r) => r.organization_id === org && allowed.includes(r.role))) return reply({ ok: false, error: 'You cannot change this login.' }, 403);
+      const { data: old } = await admin.auth.admin.getUserById(target);
+      if (!old?.user) return reply({ ok: false, error: 'You cannot change this login.' }, 403);
+      const fresh = firstPassword();
+      const done = await admin.auth.admin.updateUserById(target, { password: fresh, user_metadata: { ...old.user.user_metadata, temp_password: true } });
+      if (done.error) throw done.error;
+      return reply({ ok: true, password: fresh });
+    }
     if (!allowed.includes(role)) return reply({ ok: false, error: 'You cannot add this person.' }, 403);
 
     const { data: place } = await admin.from('organizations').select('id').eq('id', org).maybeSingle();
