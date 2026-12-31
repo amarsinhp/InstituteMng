@@ -2,123 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Modern Institute CRM Design System - Futuristic 2030 aesthetic */
+/* Central theme. Every colour, font and radius of the app comes from here. */
 
 @layer base {
   :root {
-    /* Light mode - Clean with indigo/violet accent */
-    --background: 240 20% 98%;
-    --foreground: 240 10% 10%;
-
+    /* Light mode. Soft tiles on a cool grey page. Each institute's own colour replaces --primary while the app runs. */
+    --background: 225 31% 95%;
+    --foreground: 237 34% 13%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 10%;
-
+    --card-foreground: 237 34% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 10%;
-
-    /* Deep indigo primary */
-    --primary: 243 75% 59%;
+    --popover-foreground: 237 34% 13%;
+    --primary: 253 67% 51%;
     --primary-foreground: 0 0% 100%;
-
-    /* Cyan accent */
-    --accent: 186 100% 50%;
-    --accent-foreground: 240 10% 10%;
-
-    --secondary: 240 10% 94%;
-    --secondary-foreground: 240 10% 20%;
-
-    --muted: 240 10% 94%;
-    --muted-foreground: 240 5% 46%;
-
-    --destructive: 0 84% 60%;
+    --accent: 251 100% 93%;
+    --accent-foreground: 237 34% 13%;
+    --secondary: 225 28% 90%;
+    --secondary-foreground: 237 34% 13%;
+    --muted: 225 28% 90%;
+    --muted-foreground: 232 15% 38%;
+    --destructive: 345 75% 38%;
     --destructive-foreground: 0 0% 100%;
-
-    --success: 142 76% 36%;
+    --success: 158 84% 24%;
     --success-foreground: 0 0% 100%;
-
-    --warning: 38 92% 50%;
+    --warning: 30 95% 30%;
     --warning-foreground: 0 0% 100%;
+    --border: 228 24% 84%;
+    --input: 229 17% 58%;
+    --ring: 253 67% 51%;
+    --radius: 1rem;
 
-    --border: 240 10% 90%;
-    --input: 240 10% 90%;
-    --ring: 243 75% 59%;
+    /* Tiles */
+    --tile-sky: 210 100% 89%;
+    --tile-rose: 349 100% 92%;
+    --tile-lime: 77 75% 80%;
+    --tile-lilac: 251 100% 93%;
 
-    --radius: 0.75rem;
+    --glass-bg: 0 0% 100% / 1;
+    --glass-border: 0 0% 100% / 0;
+    --glass-shadow: none;
+    --gradient-start: 253 67% 51%;
+    --gradient-end: 253 67% 51%;
 
-    /* Glassmorphism */
-    --glass-bg: 0 0% 100% / 0.7;
-    --glass-border: 0 0% 100% / 0.2;
-    --glass-shadow: 0 8px 32px 0 hsl(240 10% 10% / 0.08);
-
-    /* Gradient colors */
-    --gradient-start: 243 75% 59%;
-    --gradient-end: 186 100% 50%;
-
-    --sidebar-background: 240 20% 98%;
-    --sidebar-foreground: 240 10% 10%;
-    --sidebar-primary: 243 75% 59%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 237 34% 13%;
+    --sidebar-primary: 253 67% 51%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 10% 94%;
-    --sidebar-accent-foreground: 240 10% 20%;
-    --sidebar-border: 240 10% 90%;
-    --sidebar-ring: 243 75% 59%;
+    --sidebar-accent: 225 28% 90%;
+    --sidebar-accent-foreground: 237 34% 13%;
+    --sidebar-border: 228 24% 84%;
+    --sidebar-ring: 253 67% 51%;
   }
 
   .dark {
-    /* Dark mode - Deep space with glowing accents */
-    --background: 240 15% 8%;
-    --foreground: 0 0% 95%;
+    --background: 236 29% 9%;
+    --foreground: 240 47% 97%;
+    --card: 235 26% 16%;
+    --card-foreground: 240 47% 97%;
+    --popover: 235 26% 16%;
+    --popover-foreground: 240 47% 97%;
+    --primary: 253 80% 76%;
+    --primary-foreground: 237 34% 9%;
+    --accent: 250 42% 30%;
+    --accent-foreground: 240 47% 97%;
+    --secondary: 235 24% 22%;
+    --secondary-foreground: 240 47% 97%;
+    --muted: 235 24% 22%;
+    --muted-foreground: 233 21% 76%;
+    --destructive: 349 90% 76%;
+    --destructive-foreground: 237 34% 9%;
+    --success: 152 55% 62%;
+    --success-foreground: 237 34% 9%;
+    --warning: 40 90% 65%;
+    --warning-foreground: 237 34% 9%;
+    --border: 235 22% 27%;
+    --input: 234 16% 48%;
+    --ring: 253 80% 76%;
 
-    --card: 240 15% 12%;
-    --card-foreground: 0 0% 95%;
+    --tile-sky: 206 61% 23%;
+    --tile-rose: 339 45% 25%;
+    --tile-lime: 77 62% 19%;
+    --tile-lilac: 250 42% 30%;
 
-    --popover: 240 15% 12%;
-    --popover-foreground: 0 0% 95%;
+    --glass-bg: 235 26% 16% / 1;
+    --glass-border: 0 0% 100% / 0;
+    --glass-shadow: none;
+    --gradient-start: 253 80% 76%;
+    --gradient-end: 253 80% 76%;
 
-    /* Brighter indigo for dark mode */
-    --primary: 243 85% 65%;
-    --primary-foreground: 240 15% 8%;
-
-    /* Brighter cyan accent */
-    --accent: 186 100% 60%;
-    --accent-foreground: 240 15% 8%;
-
-    --secondary: 240 15% 18%;
-    --secondary-foreground: 0 0% 90%;
-
-    --muted: 240 15% 18%;
-    --muted-foreground: 240 5% 60%;
-
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --success: 142 70% 45%;
-    --success-foreground: 0 0% 100%;
-
-    --warning: 38 92% 60%;
-    --warning-foreground: 240 15% 8%;
-
-    --border: 240 15% 20%;
-    --input: 240 15% 20%;
-    --ring: 243 85% 65%;
-
-    /* Dark glassmorphism */
-    --glass-bg: 240 15% 15% / 0.7;
-    --glass-border: 0 0% 100% / 0.1;
-    --glass-shadow: 0 8px 32px 0 hsl(0 0% 0% / 0.3);
-
-    /* Gradient colors */
-    --gradient-start: 243 85% 65%;
-    --gradient-end: 186 100% 60%;
-
-    --sidebar-background: 240 15% 10%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 243 85% 65%;
-    --sidebar-primary-foreground: 240 15% 8%;
-    --sidebar-accent: 240 15% 18%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 240 15% 20%;
-    --sidebar-ring: 243 85% 65%;
+    --sidebar-background: 235 26% 16%;
+    --sidebar-foreground: 240 47% 97%;
+    --sidebar-primary: 253 80% 76%;
+    --sidebar-primary-foreground: 237 34% 9%;
+    --sidebar-accent: 235 24% 22%;
+    --sidebar-accent-foreground: 240 47% 97%;
+    --sidebar-border: 235 22% 27%;
+    --sidebar-ring: 253 80% 76%;
   }
 }
 
@@ -152,34 +131,27 @@
 }
 
 @layer utilities {
-  /* Glassmorphism utilities */
+  /* Card surface */
   .glass {
     background: hsl(var(--glass-bg));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid hsl(var(--glass-border));
     box-shadow: var(--glass-shadow);
   }
 
   .glass-strong {
     background: hsl(var(--glass-bg));
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
     border: 1px solid hsl(var(--glass-border));
     box-shadow: var(--glass-shadow);
   }
 
-  /* Gradient text */
+  /* Names kept for the older screens. Now plain and flat, as in the approved design. */
   .gradient-text {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: hsl(var(--foreground));
   }
 
-  /* Gradient background */
   .gradient-bg {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
   /* Animated gradient */
@@ -203,17 +175,6 @@
     }
   }
 
-  /* Glow effects */
-  .glow-primary {
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.4),
-                0 0 40px hsl(var(--primary) / 0.2);
-  }
-
-  .glow-accent {
-    box-shadow: 0 0 20px hsl(var(--accent) / 0.4),
-                0 0 40px hsl(var(--accent) / 0.2);
-  }
-
   /* Floating animation */
   .float {
     animation: float 6s ease-in-out infinite;
@@ -225,20 +186,6 @@
     }
     50% {
       transform: translateY(-10px);
-    }
-  }
-
-  /* Pulse glow */
-  .pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
-    }
-    50% {
-      box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
     }
   }
 
@@ -268,5 +215,24 @@
   body {
     -webkit-user-select: none;
     user-select: none;
+  }
+}
+
+/* Computer and tablet: the main menu stands on the left, so every page moves right. */
+@media (min-width: 768px) {
+  body:has([data-main-nav]) #root {
+    padding-left: 6.5rem;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

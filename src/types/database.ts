@@ -293,7 +293,7 @@ export interface NotificationLog {
 export type SchoolType = 'primary' | 'secondary' | 'higher_secondary' | 'college' | 'other';
 export type InquiryStatus = 'new' | 'contacted' | 'follow_up' | 'interested' | 'not_interested' | 'admitted' | 'lost';
 export type InquiryPriority = 'hot' | 'warm' | 'cold';
-export type InquirySource = 'walk_in' | 'referral' | 'school_visit' | 'online' | 'phone_call' | 'other';
+export type InquirySource = 'walk_in' | 'website' | 'social_media' | 'referral' | 'school_visit' | 'online' | 'phone_call' | 'other';
 export type FollowUpType = 'call' | 'whatsapp' | 'sms' | 'email' | 'visit' | 'meeting';
 export type FollowUpOutcome = 'answered' | 'no_answer' | 'busy' | 'interested' | 'not_interested' | 'callback' | 'converted';
 

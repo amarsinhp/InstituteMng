@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
+import { APP_NAME } from '@/config/app';
 import { supabase } from '@/integrations/supabase/client';
 import { PageLoader } from '@/components/ui/loading-skeleton';
 
@@ -199,7 +200,7 @@ const AdminSetup = () => {
               </motion.div>
               <CardTitle className="text-2xl text-green-600">Setup Complete!</CardTitle>
               <CardDescription>
-                You are now the super admin of InstuCRM.
+                You are now the super admin of {APP_NAME}.
               </CardDescription>
             </CardHeader>
             <CardContent className="text-center">
@@ -230,7 +231,7 @@ const AdminSetup = () => {
             </div>
             <CardTitle className="text-2xl">Super Admin Setup</CardTitle>
             <CardDescription>
-              This is a one-time setup to create the first super admin account for InstuCRM.
+              This is a one-time setup to create the first super admin account for {APP_NAME}.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">

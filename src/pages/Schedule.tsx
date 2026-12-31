@@ -238,7 +238,7 @@ const Schedule = () => {
             <ChevronLeft className="w-4 h-4" />
           </Button>
           
-          <div className="flex-1 flex justify-center">
+          <div className="flex min-w-0 flex-1 justify-start md:justify-center">
             <div className="flex gap-1 overflow-x-auto py-2">
               {DAYS_OF_WEEK.map((day, index) => (
                 <Button

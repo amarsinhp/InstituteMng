@@ -1,15 +1,5 @@
-import { HeroSection } from '@/components/landing/HeroSection';
-import { Header } from '@/components/layout/Header';
+import { Navigate } from 'react-router-dom';
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <Header title="InstuCRM" />
-      <main>
-        <HeroSection />
-      </main>
-    </div>
-  );
-};
-
+// The app address opens the app. Login is asked there if needed.
+const Index = () => <Navigate to="/dashboard" replace />;
 export default Index;

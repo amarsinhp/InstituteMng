@@ -11,7 +11,6 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Inquiry, InquiryFollowUp, PersonalInfo, ContactInfo, FamilyInfo, Address, SchoolMaster } from '@/types/database';
 import { FollowUpDialog } from '@/components/inquiries/FollowUpDialog';
-import { ConvertToAdmissionDialog } from '@/components/inquiries/ConvertToAdmissionDialog';
 import { 
   ArrowLeft, Phone, MessageCircle, Mail, Calendar, Clock,
   User, School, MapPin, Flame, ThermometerSun, Snowflake, 
@@ -29,7 +28,6 @@ export default function InquiryProfile() {
   const [followUps, setFollowUps] = useState<InquiryFollowUp[]>([]);
   const [loading, setLoading] = useState(true);
   const [followUpDialogOpen, setFollowUpDialogOpen] = useState(false);
-  const [convertDialogOpen, setConvertDialogOpen] = useState(false);
   const [organizationId, setOrganizationId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -251,7 +249,7 @@ export default function InquiryProfile() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
-        <Header />
+        <Header title="Enquiry" />
         <main className="container mx-auto px-4 py-6">
           <div className="animate-pulse space-y-4">
             <div className="h-8 w-48 bg-muted rounded" />
@@ -265,7 +263,7 @@ export default function InquiryProfile() {
   if (!inquiry) {
     return (
       <div className="min-h-screen bg-background">
-        <Header />
+        <Header title="Enquiry" />
         <main className="container mx-auto px-4 py-6 text-center">
           <h2 className="text-xl font-semibold">Inquiry not found</h2>
           <Button onClick={() => navigate('/inquiries')} className="mt-4">
@@ -281,7 +279,7 @@ export default function InquiryProfile() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header title="Enquiry" />
       
       <main className="container mx-auto px-4 py-6 pb-24 md:pb-6">
         <Button 
@@ -318,7 +316,7 @@ export default function InquiryProfile() {
                     </div>
                   </div>
                   {inquiry.status !== 'admitted' && (
-                    <Button onClick={() => setConvertDialogOpen(true)}>
+                    <Button onClick={() => navigate(`/admit?enquiry=${id}`)}>
                       <UserPlus className="w-4 h-4 mr-2" />
                       Convert to Admission
                     </Button>
@@ -579,19 +577,6 @@ export default function InquiryProfile() {
         onSubmit={handleAddFollowUp}
       />
 
-      <ConvertToAdmissionDialog
-        open={convertDialogOpen}
-        onOpenChange={setConvertDialogOpen}
-        inquiry={inquiry}
-        organizationId={organizationId}
-        onSuccess={() => {
-          fetchInquiry();
-          toast({
-            title: 'Success!',
-            description: 'Inquiry converted to admission successfully',
-          });
-        }}
-      />
     </div>
   );
 }

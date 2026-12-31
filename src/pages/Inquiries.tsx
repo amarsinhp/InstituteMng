@@ -37,7 +37,7 @@ export default function Inquiries() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [priorityFilter, setPriorityFilter] = useState<string>('all');
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(new URLSearchParams(window.location.search).has('new'));
   const [organizationId, setOrganizationId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState('all');
 
@@ -288,7 +288,7 @@ export default function Inquiries() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header title="Enquiries" />
       
       <main className="container mx-auto px-4 py-6 pb-24 md:pb-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
@@ -305,7 +305,7 @@ export default function Inquiries() {
         <InquiryStats stats={stats} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
-          <TabsList className="grid grid-cols-5 w-full">
+          <TabsList className="flex w-full justify-start overflow-x-auto">
             <TabsTrigger value="all" className="text-xs sm:text-sm">
               All ({inquiries.length})
             </TabsTrigger>

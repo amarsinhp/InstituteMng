@@ -64,7 +64,7 @@ export const EnrollmentChart = memo(function EnrollmentChart({
           size="sm"
           onClick={() => setShowPrevious(!showPrevious)}
         >
-          Compare Previous Year
+          Compare
         </Button>
       </div>
 

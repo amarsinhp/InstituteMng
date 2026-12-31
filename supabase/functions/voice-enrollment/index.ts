@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -66,6 +67,18 @@ serve(async (req) => {
   }
 
   try {
+    // Before, anyone on the internet could call this and use up the AI credit. Now only office staff.
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: authHeader } } });
+    const { data: { user } } = await db.auth.getUser();
+    const { data: turn } = user ? await db.rpc("take_ai_turn") : { data: false };
+    if (!turn) {
+      return new Response(JSON.stringify({ error: "Please log in as office staff, or today's AI limit is over." }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const { messages, current_data, groups, action, input_language = 'en-IN' } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     

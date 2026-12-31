@@ -440,6 +440,8 @@ export function InquiryFormDialog({
                           </FormControl>
                           <SelectContent>
                             <SelectItem value="walk_in">Walk In</SelectItem>
+                            <SelectItem value="website">Website</SelectItem>
+                            <SelectItem value="social_media">Social media</SelectItem>
                             <SelectItem value="referral">Referral</SelectItem>
                             <SelectItem value="school_visit">School Visit</SelectItem>
                             <SelectItem value="online">Online</SelectItem>

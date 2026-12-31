@@ -62,7 +62,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useLang } from '@/hooks/useLang';
+import { db } from '@/lib/rpc';
+import { telLink } from '@/lib/format';
 import { ManageAdminsSection } from '@/components/admin/ManageAdminsSection';
 
 interface Organization {
@@ -110,7 +114,17 @@ const AdminPanel = () => {
   const [newMaxStudents, setNewMaxStudents] = useState(50);
 
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
+  const { t } = useLang();
+  const navigate = useNavigate();
+  const { data: requests = [] } = useQuery({
+    queryKey: ['requests'],
+    queryFn: async () => {
+      const { data, error } = await db.from('institute_requests').select('*').eq('status', 'new').order('created_at', { ascending: false }).limit(20);
+      if (error) throw error;
+      return data as { id: string; name: string; owner_name: string; mobile: string; village: string | null; note: string | null }[];
+    },
+  });
   const queryClient = useQueryClient();
 
   // Fetch organizations
@@ -252,11 +266,20 @@ const AdminPanel = () => {
               <h1 className="text-3xl font-bold gradient-text">Platform Admin</h1>
               <p className="text-muted-foreground">Manage organizations, subscriptions, and platform settings</p>
             </div>
-            <Badge variant="outline" className="h-8 px-3 gap-2">
-              <Shield className="w-4 h-4" />
-              Super Admin
-            </Badge>
+            <Button variant="ghost" onClick={async () => { await signOut(); navigate('/auth'); }}>{t('sign_out')}</Button>
           </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Button size="lg" onClick={() => navigate('/admin/institutes/new')}>{t('add_institute')}</Button>
+          </div>
+          {requests.map((r) => (
+            <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-tile bg-tile-lime p-4">
+              <div className="flex-1 min-w-[12rem]"><p className="font-bold">{t('wants_to_join', { name: r.name })}</p><p className="text-sm">{[r.owner_name, r.village, r.note].filter(Boolean).join(', ')}</p></div>
+              <Button asChild variant="ink"><a href={telLink(r.mobile)}>{t('call')}</a></Button>
+              <Button onClick={() => navigate(`/admin/institutes/new?request=${r.id}`)}>{t('add')}</Button>
+              <Button variant="ghost" onClick={async () => { await db.from('institute_requests').update({ status: 'closed' }).eq('id', r.id); queryClient.invalidateQueries({ queryKey: ['requests'] }); }}>{t('close')}</Button>
+            </div>
+          ))}
 
           {/* Stats Cards */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -457,6 +480,10 @@ const AdminPanel = () => {
                               <DropdownMenuContent align="end">
                                 <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                 <DropdownMenuSeparator />
+                                <DropdownMenuItem onClick={() => navigate(`/admin/institutes/${org.id}`)}>
+                                  <Building2 className="w-4 h-4 mr-2" />
+                                  {t('website_and_login')}
+                                </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setActionDialog({ type: 'view', org })}>
                                   <Eye className="w-4 h-4 mr-2" />
                                   View Details

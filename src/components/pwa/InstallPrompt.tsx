@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, X, Smartphone, Share } from 'lucide-react';
+import { APP_NAME } from '@/config/app';
 import { Button } from '@/components/ui/button';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -99,7 +100,7 @@ export const InstallPrompt = () => {
                   <Smartphone className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-semibold text-sm">Install InstuCRM</h4>
+                  <h4 className="font-semibold text-sm">Install {APP_NAME}</h4>
                   <p className="text-xs text-muted-foreground mt-1">
                     Add to home screen for quick access and offline support
                   </p>
@@ -146,7 +147,7 @@ export const InstallPrompt = () => {
                 <div className="w-16 h-16 rounded-2xl gradient-bg flex items-center justify-center mx-auto mb-4">
                   <Smartphone className="w-8 h-8 text-primary-foreground" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">Install InstuCRM</h3>
+                <h3 className="text-xl font-bold mb-2">Install {APP_NAME}</h3>
                 <p className="text-sm text-muted-foreground mb-6">
                   To install this app on your iPhone:
                 </p>

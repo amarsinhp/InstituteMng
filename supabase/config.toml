@@ -11,3 +11,12 @@ verify_jwt = false
 [functions.manage-roles]
 enabled = true
 verify_jwt = false
+
+# These two check the login inside the function, like manage-roles.
+[functions.team-member]
+enabled = true
+verify_jwt = false
+
+[functions.ai-helper]
+enabled = true
+verify_jwt = false

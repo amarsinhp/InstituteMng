@@ -1,104 +1,40 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { WifiOff, RefreshCw, Cloud, CloudOff } from 'lucide-react';
-import { useOfflineSync } from '@/hooks/useOfflineSync';
-import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
+import { WifiOff, CloudUpload } from 'lucide-react';
 import { toast } from 'sonner';
+import { useAuth } from '@/hooks/useAuth';
+import { useLang } from '@/hooks/useLang';
+import { onWaitingChange, sendWaiting, waitingCount } from '@/lib/attendanceQueue';
 
+// Shows no-internet and waiting attendance, and sends the waiting attendance when the internet is back.
 export const OfflineIndicator = () => {
-  const { isOnline, pendingCount, isSyncing, setIsSyncing, getPendingActions, removeAction } =
-    useOfflineSync();
+  const { user } = useAuth();
+  const { t } = useLang();
+  const [online, setOnline] = useState(navigator.onLine);
+  const [waiting, setWaiting] = useState(0);
 
-  const handleSync = async () => {
-    if (!isOnline) {
-      toast.error('Cannot sync while offline');
-      return;
-    }
+  useEffect(() => {
+    if (!user) return;
+    const count = () => setWaiting(waitingCount(user.id));
+    const send = async () => {
+      setOnline(navigator.onLine);
+      if (!navigator.onLine || !waitingCount(user.id)) return;
+      const { sent, refused } = await sendWaiting(user.id);
+      if (sent) toast.success(t('waiting_sent', { n: sent }));
+      if (refused.length) toast.error(t('waiting_refused', { reason: refused[0] }));
+    };
+    const off = () => setOnline(false);
+    count(); send();
+    const stop = onWaitingChange(count);
+    window.addEventListener('online', send);
+    window.addEventListener('offline', off);
+    return () => { stop(); window.removeEventListener('online', send); window.removeEventListener('offline', off); };
+  }, [user, t]);
 
-    setIsSyncing(true);
-    const actions = await getPendingActions();
-    let successCount = 0;
-    let failCount = 0;
-
-    // For now, just clear the queue - actual sync would need proper implementation
-    // based on specific table requirements
-    for (const action of actions) {
-      try {
-        // Log the action for debugging
-        console.log('Would sync:', action.type, action.table, action.data);
-        await removeAction(action.id);
-        successCount++;
-      } catch (error) {
-        console.error('Sync error:', error);
-        failCount++;
-      }
-    }
-
-    setIsSyncing(false);
-
-    if (successCount > 0) {
-      toast.success(`Synced ${successCount} changes`);
-    }
-    if (failCount > 0) {
-      toast.error(`Failed to sync ${failCount} changes`);
-    }
-  };
-
+  if (online && !waiting) return null;
   return (
-    <>
-      {/* Offline Banner */}
-      <AnimatePresence>
-        {!isOnline && (
-          <motion.div
-            initial={{ y: -50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -50, opacity: 0 }}
-            className="fixed top-0 left-0 right-0 z-50 bg-warning text-warning-foreground py-2 px-4 flex items-center justify-center gap-2 text-sm"
-          >
-            <WifiOff className="w-4 h-4" />
-            <span>You're offline. Changes will sync when connection is restored.</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Pending Sync Indicator */}
-      <AnimatePresence>
-        {pendingCount > 0 && isOnline && (
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            exit={{ scale: 0 }}
-            className="fixed bottom-24 right-4 md:bottom-8 z-40"
-          >
-            <Button
-              onClick={handleSync}
-              disabled={isSyncing}
-              size="sm"
-              className="gap-2 shadow-lg"
-            >
-              {isSyncing ? (
-                <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  Syncing...
-                </>
-              ) : (
-                <>
-                  <Cloud className="w-4 h-4" />
-                  Sync {pendingCount} changes
-                </>
-              )}
-            </Button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Status Indicator in Header */}
-      <div className="flex items-center gap-1">
-        {isOnline ? (
-          <Cloud className="w-4 h-4 text-success" />
-        ) : (
-          <CloudOff className="w-4 h-4 text-warning" />
-        )}
-      </div>
-    </>
+    <div role="status" className="flex items-center justify-center gap-2 bg-foreground px-4 py-2 text-sm font-semibold text-background">
+      {online ? <CloudUpload className="h-4 w-4" aria-hidden /> : <WifiOff className="h-4 w-4" aria-hidden />}
+      <span>{online ? t('waiting_n', { n: waiting }) : waiting ? t('offline_waiting', { n: waiting }) : t('offline_bar')}</span>
+    </div>
   );
 };

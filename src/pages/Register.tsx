@@ -1,50 +1,42 @@
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AreaField, TextField } from '@/components/app/Field';
+import { Empty, Spin } from '@/components/app/States';
 import { Button } from '@/components/ui/button';
-import { Header } from '@/components/layout/Header';
-import { OrganizationForm } from '@/components/forms/OrganizationForm';
+import { Key, useLang } from '@/hooks/useLang';
+import { rpc } from '@/lib/rpc';
+import { APP_NAME } from '@/config/app';
 
+// A new institute asks to join. The platform owner calls, checks and adds it.
 const Register = () => {
-  const navigate = useNavigate();
-
-  const handleSuccess = (orgId: string) => {
-    // Navigate to auth page to create account
-    navigate('/auth?register=true&org=' + orgId);
+  const { t } = useLang();
+  const [f, setF] = useState({ _name: '', _owner: '', _mobile: '', _email: '', _village: '', _note: '', _trap: '' });
+  const [state, setState] = useState<'open' | 'busy' | 'done'>('open');
+  const [error, setError] = useState<Key | null>(null);
+  const x = (k: keyof typeof f) => ({ value: f[k], onChange: (e: { target: { value: string } }) => setF((y) => ({ ...y, [k]: e.target.value })) });
+  const send = async () => {
+    setState('busy'); setError(null);
+    try {
+      const r = await rpc<string>('request_institute', f);
+      if (r === 'ok') { setState('done'); return; }
+      setError(({ mobile: 'mobile_error', name: 'check_boxes', busy: 'try_later' } as Record<string, Key>)[r] ?? 'problem');
+    } catch { setError('no_internet_text'); }
+    setState('open');
   };
-
   return (
-    <div className="min-h-screen bg-background">
-      <Header title="Register" />
-      
-      <main className="container max-w-2xl mx-auto px-4 py-8 pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="mb-6">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
-            </Button>
-          </Link>
-
-          <div className="space-y-2 mb-8">
-            <h1 className="text-3xl font-bold gradient-text">Register Your Institute</h1>
-            <p className="text-muted-foreground">
-              Fill in the details below to get started with InstuCRM
-            </p>
-          </div>
-
-          <div className="glass rounded-2xl p-6 md:p-8">
-            <OrganizationForm onSuccess={handleSuccess} />
-          </div>
-        </motion.div>
-      </main>
-    </div>
+    <main className="mx-auto min-h-screen max-w-lg bg-background p-4 pt-8">
+      {state === 'done' ? <Empty title={t('request_done')} text={t('request_done_text')}><Button asChild><Link to="/auth">{t('login')}</Link></Button></Empty> : (
+        <form className="space-y-4 rounded-tile bg-card p-5" onSubmit={(e) => { e.preventDefault(); if (state === 'open') send(); }}>
+          <div><h1 className="text-2xl font-bold">{t('new_institute')}</h1><p className="text-[15px] text-muted-foreground">{t('request_text', { app: APP_NAME })}</p></div>
+          <TextField label={t('institute_name')} required {...x('_name')} /><TextField label={t('owner_name')} required {...x('_owner')} />
+          <TextField label={t('mobile')} type="tel" required {...x('_mobile')} /><TextField label={t('email')} type="email" {...x('_email')} /><TextField label={t('village')} {...x('_village')} /><AreaField label={t('your_question')} {...x('_note')} />
+          <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px]" {...x('_trap')} />
+          {error && <p role="alert" className="rounded-2xl bg-tile-rose p-3.5 text-[15px] font-medium">{t(error)}</p>}
+          <Button type="submit" size="lg" className="w-full" disabled={state === 'busy'}>{state === 'busy' && <Spin />}{t('send')}</Button>
+          <Button asChild variant="ghost" className="w-full"><Link to="/auth">{t('login')}</Link></Button>
+        </form>
+      )}
+    </main>
   );
 };
-
 export default Register;

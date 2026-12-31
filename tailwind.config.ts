@@ -55,6 +55,12 @@ export default {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
+        tile: {
+          sky: "hsl(var(--tile-sky))",
+          rose: "hsl(var(--tile-rose))",
+          lime: "hsl(var(--tile-lime))",
+          lilac: "hsl(var(--tile-lilac))",
+        },
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
@@ -71,12 +77,15 @@ export default {
         },
       },
       borderRadius: {
+        tile: "1.5rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Poppins", "Nirmala UI", "system-ui", "sans-serif"],
+        keys: ['"Baloo 2 Variable"', "Nirmala UI", "system-ui", "sans-serif"],
+        plain: ['"Anek Devanagari Variable"', "Nirmala UI", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
+import { APP_NAME } from "./src/config/app";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -13,17 +14,18 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     mode === "development" && componentTagger(),
+    { name: "app-name", transformIndexHtml: (html: string) => html.replaceAll("%APP_NAME%", APP_NAME) },
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.ico", "apple-touch-icon.png", "apple-touch-icon.svg", "mask-icon.svg"],
+      includeAssets: ["icon.svg", "apple-touch-icon.png"],
       manifest: {
-        name: "InstuCRM - Institute Management",
-        short_name: "InstuCRM",
-        description: "Modern CRM for schools, colleges, and coaching centers with offline support",
-        theme_color: "#6366f1",
-        background_color: "#0f0f1a",
+        name: APP_NAME,
+        short_name: APP_NAME.slice(0, 12),
+        description: "Enquiries, admissions, batches, attendance and fees of a computer institute",
+        theme_color: "#EEF0F6",
+        background_color: "#EEF0F6",
         display: "standalone",
-        orientation: "portrait",
+        
         scope: "/",
         start_url: "/",
         categories: ["business", "education", "productivity"],
@@ -39,7 +41,7 @@ export default defineConfig(({ mode }) => ({
             type: "image/png",
           },
           {
-            src: "/pwa-512x512.png",
+            src: "/pwa-maskable-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
@@ -67,12 +69,14 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg}", "**/poppins-{latin,devanagari}-[4-7]*.woff2"],
+        // The public website is not part of the installed app.
+        globIgnores: ["**/SiteApp-*"],
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api/],
+        navigateFallbackDenylist: [/^\/api/, /^\/site\//, /\.(?:xml|txt|webmanifest)$/],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/.*supabase\.co\/.*/i,
+            urlPattern: /^https:\/\/[^/]*supabase\.co\/rest\/.*/i,
             handler: "NetworkFirst",
             options: {
               cacheName: "supabase-cache",
@@ -87,7 +91,8 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
-            urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp)$/,
+            // Only the app's own pictures. Private student photos must not stay on a shared phone.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\.(?:png|jpg|jpeg|svg|gif|webp)$/.test(url.pathname),
             handler: "CacheFirst",
             options: {
               cacheName: "images-cache",

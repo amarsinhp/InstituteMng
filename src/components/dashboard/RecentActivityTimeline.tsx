@@ -5,7 +5,7 @@ import { UserPlus, Phone, MessageCircle, Search, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { StudentPhoto } from '@/components/app/StudentPhoto';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface Student {
@@ -119,12 +119,7 @@ export const RecentActivityTimeline = memo(function RecentActivityTimeline({
                 >
                   {/* Timeline dot */}
                   <div className="relative z-10 flex-shrink-0">
-                    <Avatar className="w-10 h-10 border-2 border-background">
-                      <AvatarImage src={student.photo_url || undefined} />
-                      <AvatarFallback className="bg-primary/10 text-primary text-sm">
-                        {getInitials(student.name)}
-                      </AvatarFallback>
-                    </Avatar>
+                    <StudentPhoto url={student.photo_url} name={student.name} className="h-10 w-10 text-sm" />
                   </div>
 
                   {/* Content */}
