@@ -1,0 +1,7 @@
+/* Only for the mobile app. It is a phone layout everywhere; on a laptop it stands in the middle, phone-wide. */
+:root { --app-width: 30rem; }
+#root { min-height: 100dvh; margin-inline: auto; max-width: var(--app-width); }
+@media (min-width: 30.1rem) {
+  body { background: hsl(var(--secondary)); }
+  #root { background: hsl(var(--background)); }
+}

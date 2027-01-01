@@ -1,0 +1,44 @@
+/* The five website designs. Each has its own paper, letters and edges. --primary is always the institute's own colour. */
+.site { background: var(--page); color: var(--ink); min-height: 100vh; overflow-wrap: break-word; }
+.site h1, .site h2, .site h3 { text-wrap: balance; }
+.site .lh-tight { line-height: 1.04; }
+.site .lh-tight:lang(mr) { line-height: 1.3; }
+.site [aria-invalid='true'] { outline: 3px solid #B3164B; }
+
+/* 1. Keyboard */
+.site[data-template='keys'] { --page: color-mix(in oklab, hsl(var(--primary)) 9%, #E9ECF4); --ink: #16182B; --edge: color-mix(in oklab, hsl(var(--primary)) 30%, #9BA1BC); font-family: 'Baloo 2 Variable', 'Nirmala UI', system-ui, sans-serif; }
+.k-key { border-radius: .875rem; background: #fff; box-shadow: 0 5px 0 var(--edge), inset 0 0 0 1.5px color-mix(in oklab, var(--edge) 45%, #fff); transition: transform .08s, box-shadow .08s; }
+.k-key:active, .k-key[aria-pressed='true'] { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
+.k-key[aria-pressed='true'] { background: #DDF2A6; box-shadow: 0 1px 0 #8DA24A; }
+.k-main { border-radius: .875rem; background: hsl(var(--primary)); color: #fff; box-shadow: 0 5px 0 color-mix(in oklab, hsl(var(--primary)) 65%, #000); transition: transform .08s, box-shadow .08s; }
+.k-main:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in oklab, hsl(var(--primary)) 65%, #000); }
+
+/* 2. Desktop: windows on a wallpaper */
+.site[data-template='desk'] { --page: color-mix(in oklab, hsl(var(--primary)) 78%, #fff); --ink: #1B1E28; font-family: Mukta, 'Nirmala UI', system-ui, sans-serif; background: radial-gradient(120% 75% at 78% 104%, color-mix(in oklab, hsl(var(--primary)) 82%, #000) 0 46%, transparent 46.2%), radial-gradient(110% 62% at 12% 106%, hsl(var(--primary)) 0 50%, transparent 50.2%), var(--page); background-attachment: fixed; }
+.d-win { background: #fff; border-radius: .5rem; box-shadow: 0 0 0 1px rgb(20 22 40 / .28), 0 14px 34px rgb(10 12 30 / .28); overflow: hidden; }
+.d-bar { background: #E3E6EE; min-height: 2.75rem; }
+.d-btn { border-radius: .375rem; background: #E3E6EE; box-shadow: inset 0 0 0 1px #A7ADBD; }
+.d-main { border-radius: .375rem; background: hsl(var(--primary)); color: #fff; }
+
+/* 3. Notebook: ruled pages in a covered book */
+.site[data-template='book'] { --page: #C08F54; --ink: #1D2B6B; --line: 2.25rem; font-family: Mukta, 'Nirmala UI', system-ui, sans-serif; }
+.b-hand { font-family: Kalam, 'Nirmala UI', cursive; font-weight: 700; }
+.b-page { background-color: #FDFEFF; background-image: linear-gradient(90deg, transparent 0 calc(var(--m) - 1px), #E2526B calc(var(--m) - 1px) calc(var(--m) + 1px), transparent calc(var(--m) + 1px)), repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #BFD3EE calc(var(--line) - 1px) var(--line)); --m: 2rem; padding: var(--line) 1.25rem calc(var(--line) * 2) calc(var(--m) + 1rem); }
+.b-page .rule { line-height: var(--line); font-size: 1.1875rem; }
+.b-page .rule-2 { line-height: calc(var(--line) * 2); }
+@media (min-width: 1024px) { .b-page { --m: 4.5rem; padding-right: 2.5rem; padding-left: calc(var(--m) + 1.5rem); } }
+.b-label { background: #FDFEFF; color: #1D2B6B; border: 2px solid hsl(var(--primary)); outline: 1px solid hsl(var(--primary)); outline-offset: 3px; border-radius: .25rem; }
+.b-main { background: #1D2B6B; color: #fff; border-radius: .25rem; }
+.b-plain { border: 2px solid #1D2B6B; border-radius: .25rem; background: #FDFEFF; }
+
+/* 4. Campus: calm and official */
+.site[data-template='campus'] { --page: #fff; --ink: #14202E; --soft: color-mix(in oklab, hsl(var(--primary)) 7%, #fff); --deep: color-mix(in oklab, hsl(var(--primary)) 62%, #0A1420); font-family: 'Anek Devanagari Variable', 'Nirmala UI', system-ui, sans-serif; }
+.c-serif { font-family: 'Tiro Devanagari Marathi', 'Nirmala UI', Georgia, serif; font-weight: 400; }
+
+/* 5. Poster: a painted wall in the market */
+.site[data-template='poster'] { --page: #FFD42A; --ink: #17151F; font-family: Mukta, 'Nirmala UI', system-ui, sans-serif; }
+.p-big { font-family: Khand, 'Nirmala UI', sans-serif; font-weight: 700; }
+.site .p-paint { text-wrap: wrap; }
+.p-paint { color: #fff; --s: var(--ink); text-shadow: 1px 1px 0 var(--s), 2px 2px 0 var(--s), 3px 3px 0 var(--s), 4px 4px 0 var(--s), 5px 5px 0 var(--s); }
+.p-main { background: var(--ink); color: #fff; }
+.p-plain { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }

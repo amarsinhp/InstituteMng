@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Central theme. Every colour, font and radius of the app comes from here. */
+
+@layer base {
+  :root {
+    /* Light mode. Soft tiles on a cool grey page. Each institute's own colour replaces --primary while the app runs. */
+    --background: 225 31% 95%;
+    --foreground: 237 34% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 237 34% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 237 34% 13%;
+    --primary: 253 67% 51%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 251 100% 93%;
+    --accent-foreground: 237 34% 13%;
+    --secondary: 225 28% 90%;
+    --secondary-foreground: 237 34% 13%;
+    --muted: 225 28% 90%;
+    --muted-foreground: 232 15% 38%;
+    --destructive: 345 75% 38%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 84% 24%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 95% 30%;
+    --warning-foreground: 0 0% 100%;
+    --border: 228 24% 84%;
+    --input: 229 17% 58%;
+    --ring: 253 67% 51%;
+    --radius: 1rem;
+
+    /* Tiles */
+    --tile-sky: 210 100% 89%;
+    --tile-rose: 349 100% 92%;
+    --tile-lime: 77 75% 80%;
+    --tile-lilac: 251 100% 93%;
+
+    --glass-bg: 0 0% 100% / 1;
+    --glass-border: 0 0% 100% / 0;
+    --glass-shadow: none;
+    --gradient-start: 253 67% 51%;
+    --gradient-end: 253 67% 51%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 237 34% 13%;
+    --sidebar-primary: 253 67% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 28% 90%;
+    --sidebar-accent-foreground: 237 34% 13%;
+    --sidebar-border: 228 24% 84%;
+    --sidebar-ring: 253 67% 51%;
+  }
+
+  .dark {
+    --background: 236 29% 9%;
+    --foreground: 240 47% 97%;
+    --card: 235 26% 16%;
+    --card-foreground: 240 47% 97%;
+    --popover: 235 26% 16%;
+    --popover-foreground: 240 47% 97%;
+    --primary: 253 80% 76%;
+    --primary-foreground: 237 34% 9%;
+    --accent: 250 42% 30%;
+    --accent-foreground: 240 47% 97%;
+    --secondary: 235 24% 22%;
+    --secondary-foreground: 240 47% 97%;
+    --muted: 235 24% 22%;
+    --muted-foreground: 233 21% 76%;
+    --destructive: 349 90% 76%;
+    --destructive-foreground: 237 34% 9%;
+    --success: 152 55% 62%;
+    --success-foreground: 237 34% 9%;
+    --warning: 40 90% 65%;
+    --warning-foreground: 237 34% 9%;
+    --border: 235 22% 27%;
+    --input: 234 16% 48%;
+    --ring: 253 80% 76%;
+
+    --tile-sky: 206 61% 23%;
+    --tile-rose: 339 45% 25%;
+    --tile-lime: 77 62% 19%;
+    --tile-lilac: 250 42% 30%;
+
+    --glass-bg: 235 26% 16% / 1;
+    --glass-border: 0 0% 100% / 0;
+    --glass-shadow: none;
+    --gradient-start: 253 80% 76%;
+    --gradient-end: 253 80% 76%;
+
+    --sidebar-background: 235 26% 16%;
+    --sidebar-foreground: 240 47% 97%;
+    --sidebar-primary: 253 80% 76%;
+    --sidebar-primary-foreground: 237 34% 9%;
+    --sidebar-accent: 235 24% 22%;
+    --sidebar-accent-foreground: 240 47% 97%;
+    --sidebar-border: 235 22% 27%;
+    --sidebar-ring: 253 80% 76%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+/* A list is separate cards on a phone, and one table-like panel on a laptop. */
+@layer components {
+  .rows { @apply space-y-2 lg:space-y-0 lg:divide-y lg:divide-border lg:overflow-hidden lg:rounded-tile lg:bg-card; }
+  .row-card { @apply rounded-tile bg-card lg:rounded-none lg:bg-transparent lg:hover:bg-background/70; }
+  .rows-head { @apply hidden items-center gap-4 px-5 py-3 text-sm font-semibold text-muted-foreground lg:grid; }
+  .tools { @apply space-y-2.5 lg:flex lg:items-center lg:gap-3 lg:space-y-0 lg:pb-1; }
+}
+
+@layer utilities {
+  /* Card surface */
+  .glass {
+    background: hsl(var(--glass-bg));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass-bg));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Names kept for the older screens. Now plain and flat, as in the approved design. */
+  .gradient-text {
+    color: hsl(var(--foreground));
+  }
+
+  .gradient-bg {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Animated gradient */
+  .gradient-animated {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start)),
+      hsl(var(--gradient-end)),
+      hsl(var(--gradient-start))
+    );
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Safe area for mobile */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+  }
+}
+
+/* PWA styles */
+@media (display-mode: standalone) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tools > [role='radiogroup'] {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .rows-head {
+    border-radius: 1.5rem 1.5rem 0 0;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .rows-head + .rows {
+    margin-top: 0 !important;
+    border-radius: 0 0 1.5rem 1.5rem;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

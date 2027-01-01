@@ -1,0 +1,13 @@
+/* Only for the partner portal: space for its menu, and lists that become tables on a laptop. */
+/* Computer and tablet: the main menu stands on the left, so every page moves right. */
+@media (min-width: 768px) {
+  body:has([data-main-nav]) #root {
+    padding-left: 6.5rem;
+  }
+}
+/* The partner portal has its own wide menu on a laptop, with its own space. */
+@media (min-width: 1024px) {
+  body:has(aside[data-main-nav]) #root {
+    padding-left: 0;
+  }
+}

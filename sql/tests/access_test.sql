@@ -14,6 +14,7 @@ BEGIN
         WHEN insufficient_privilege THEN _out := 'REFUSED';
         WHEN foreign_key_violation THEN _out := 'REFUSED';
         WHEN raise_exception THEN _out := 'REFUSED';
+        WHEN check_violation THEN _out := 'REFUSED';
     END;
     PERFORM set_config('request.jwt.claims', '', true);
     RETURN _out;
@@ -266,6 +267,20 @@ SELECT t('  B owner is told it is paused', u(21), 'SELECT my_context()->>''statu
 SELECT t('  A works as before', u(13), 'SELECT count(*) > 0 FROM students', 'true');
 SELECT t('Platform owner starts B again', u(1), format('UPDATE organizations SET subscription_status=''approved'' WHERE id=%L', u(200)), '1');
 SELECT t('  B data is all there', u(21), 'SELECT count(*) > 0 FROM students', 'true');
+
+-- 11. Website designs and AI set-up
+SELECT t('Owner picks a design', u(11), format('UPDATE org_sites SET template=''poster'', highlights=''[{"en":"Notes"}]'' WHERE organization_id=%L', u(100)), '1');
+SELECT t('Unknown design', u(11), format('UPDATE org_sites SET template=''x'' WHERE organization_id=%L', u(100)), 'REFUSED');
+SELECT t('Facilities must be a list', u(11), format('UPDATE org_sites SET highlights=''{}'' WHERE organization_id=%L', u(100)), 'REFUSED');
+SELECT t('Owner changes design of B', u(11), format('UPDATE org_sites SET template=''book'' WHERE organization_id=%L', u(200)), '0');
+SELECT t('Staff changes design', u(13), format('UPDATE org_sites SET template=''book'' WHERE organization_id=%L', u(100)), '0');
+SELECT t('Set-up AI, platform owner without institute', u(1), 'SELECT take_setup_ai_turn()', 'true');
+SELECT t('Set-up AI, owner', u(11), 'SELECT take_setup_ai_turn()', 'true');
+SELECT t('Set-up AI, staff cannot', u(13), 'SELECT take_setup_ai_turn()', 'false');
+SELECT t('Set-up AI, teacher cannot', u(14), 'SELECT take_setup_ai_turn()', 'false');
+SELECT t('Set-up AI, visitor cannot', NULL, 'SELECT take_setup_ai_turn()', 'REFUSED');
+SELECT t('Platform AI count is closed', u(11), 'SELECT count(*) FROM ai_platform_usage', 'REFUSED');
+SELECT t('Web name preview is ours', u(1), 'SELECT check_slug(''preview'')', 'reserved');
 
 -- 1. SEPARATION is checked last, when every table holds real rows of B. A table without B rows would prove nothing, so that is a failure too.
 INSERT INTO groups (organization_id, name) VALUES (u(200),'g');
